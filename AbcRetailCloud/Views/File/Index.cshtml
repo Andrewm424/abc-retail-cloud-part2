@@ -1,0 +1,61 @@
+﻿@model IEnumerable<string>
+@{
+    ViewData["Title"] = "Logs (Azure Files)";
+}
+<div class="row g-3">
+    <div class="col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="h5 mb-3">Write Log</h1>
+                <form asp-action="Save" method="post" class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label">Log Message</label>
+                        <textarea name="logMessage" class="form-control" rows="4" placeholder="Order created, Image uploaded, etc." required></textarea>
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-primary w-100" type="submit">Save to Azure Files</button>
+                    </div>
+                   
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h5 mb-3">Log Files</h2>
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Log File</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var f in Model)
+                                {
+                                    <tr>
+                                        <td>@f</td>
+                                        <td>
+                                            <a asp-action="Download" asp-route-fileName="@f" class="btn btn-sm btn-outline-primary">
+                                                Download
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">No log files yet.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

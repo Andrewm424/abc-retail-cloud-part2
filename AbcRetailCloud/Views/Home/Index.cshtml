@@ -1,0 +1,64 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="h3 mb-3">Welcome to ABC Retail Cloud</h1>
+                
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <a class="text-decoration-none" asp-controller="Table" asp-action="Index">
+                            <div class="p-3 border rounded-4 h-100">
+                                <h2 class="h5 mb-1">Customers</h2>
+                                <p class="mb-0 text-muted">Add & view customer profiles (Azure Tables).</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a class="text-decoration-none" asp-controller="Blob" asp-action="Index">
+                            <div class="p-3 border rounded-4 h-100">
+                                <h2 class="h5 mb-1">Images</h2>
+                                <p class="mb-0 text-muted">Upload & display images (Azure Blob Storage).</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a class="text-decoration-none" asp-controller="Queue" asp-action="Index">
+                            <div class="p-3 border rounded-4 h-100">
+                                <h2 class="h5 mb-1">Orders</h2>
+                                <p class="mb-0 text-muted">Send order messages (Azure Queues).</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a class="text-decoration-none" asp-controller="File" asp-action="Index">
+                            <div class="p-3 border rounded-4 h-100">
+                                <h2 class="h5 mb-1">Logs</h2>
+                                <p class="mb-0 text-muted">Save & view logs (Azure File Storage).</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a class="text-decoration-none" asp-controller="Product" asp-action="Index">
+                            <div class="p-3 border rounded-4 h-100">
+                                <h2 class="h5 mb-1">Products</h2>
+                                <p class="mb-0 text-muted">Manage product inventory (Azure Tables).</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a class="text-decoration-none" asp-controller="CustomerShop" asp-action="Index">
+                            <div class="p-3 border rounded-4 h-100">
+                                <h2 class="h5 mb-1">Customer View</h2>
+                                <p class="mb-0 text-muted">Browse & purchase products.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+<div class="text-center mt-5">
+    <h1 class="mb-4">🔐 Choose User Role</h1>
+    <form asp-action="Login" method="post" class="d-inline">
+        <input type="hidden" name="role" value="Admin" />
+        <button type="submit" class="btn btn-dark btn-lg">Login as Admin</button>
+    </form>
+    <form asp-action="Login" method="post" class="d-inline ms-3">
+        <input type="hidden" name="role" value="Customer" />
+        <button type="submit" class="btn btn-success btn-lg">Login as Customer</button>
+    </form>
+</div>

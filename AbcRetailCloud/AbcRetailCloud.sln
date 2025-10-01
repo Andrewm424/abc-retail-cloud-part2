@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.35906.104
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AbcRetailCloud", "AbcRetailCloud.csproj", "{B74090C2-4909-45C3-8741-DCAF4CB91E7F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AbcRetailCloud.Functions", "..\AbcRetailCloud.Functions\AbcRetailCloud.Functions.csproj", "{732239D8-5092-441A-885B-43242D50E00A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B74090C2-4909-45C3-8741-DCAF4CB91E7F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B74090C2-4909-45C3-8741-DCAF4CB91E7F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B74090C2-4909-45C3-8741-DCAF4CB91E7F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B74090C2-4909-45C3-8741-DCAF4CB91E7F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{732239D8-5092-441A-885B-43242D50E00A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{732239D8-5092-441A-885B-43242D50E00A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{732239D8-5092-441A-885B-43242D50E00A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{732239D8-5092-441A-885B-43242D50E00A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B20FF704-78CB-4625-80BF-CC2326BDF6D7}
+	EndGlobalSection
+EndGlobal

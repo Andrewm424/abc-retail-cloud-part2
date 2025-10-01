@@ -1,0 +1,54 @@
+﻿@model IEnumerable<AbcRetailCloud.Models.Product>
+@{
+    ViewData["Title"] = "Customer Shop";
+    var blobBase = ViewBag.BlobUrlBase as string;
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<h1 class="h4 mb-4">🛒 Welcome to ABC Retail</h1>
+
+@if (Model != null && Model.Any())
+{
+    <div class="row g-4">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm h-100">
+
+                    @if (!string.IsNullOrEmpty(product.ImageName) && !string.IsNullOrEmpty(blobBase))
+                    {
+                        <img src="@($"{blobBase}{product.ImageName}")"
+                             alt="@product.Name"
+                             class="card-img-top img-fluid"
+                             style="max-height: 200px; object-fit: cover;"
+                             onerror="this.onerror=null;this.src='https://via.placeholder.com/200x150?text=No+Image';" />
+
+                    }
+
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@product.Name</h5>
+                        <p class="card-text small">@product.Description</p>
+                        <p class="mb-2"><strong>Category:</strong> @product.Category</p>
+                        <p><strong>Price:</strong> R @product.Price.ToString("0.00")</p>
+
+                        <form asp-action="Buy" method="post" class="mt-auto">
+                            <input type="hidden" name="rowKey" value="@product.RowKey" />
+                            <button type="submit" class="btn btn-success w-100">Buy</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p class="text-muted">No products available at the moment.</p>
+}

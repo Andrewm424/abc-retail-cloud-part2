@@ -1,0 +1,66 @@
+﻿@model IEnumerable<string>
+@{
+    ViewData["Title"] = "Orders (Azure Queue Storage)";
+}
+
+<h1 class="h4 mb-4">🧾 Customer Orders</h1>
+
+@if (Model != null && Model.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var msg in Model)
+                {
+                    try
+                    {
+                        var json = System.Text.Json.JsonDocument.Parse(msg).RootElement;
+
+                        string orderId = json.TryGetProperty("orderId", out var id) ? id.GetString() ?? "(missing)" : "(missing)";
+                        string name = json.TryGetProperty("name", out var nm) ? nm.GetString() ?? "(missing)" : "(missing)";
+                        string price = json.TryGetProperty("price", out var pr) ? pr.GetRawText() : "(missing)";
+                        string status = json.TryGetProperty("status", out var st) ? st.GetString() ?? "(missing)" : "(missing)";
+
+                        <tr>
+                            <td>@orderId</td>
+                            <td>@name</td>
+                            <td>R @price</td>
+                            <td>@status</td>
+                        </tr>
+                    }
+                    catch
+                    {
+                        <tr>
+                            <td colspan="4">Raw message: @msg</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <p class="text-muted">No orders in the queue.</p>
+}
+
+<hr class="my-4" />
+
+<h5 class="text-secondary">Manual Order (for testing)</h5>
+<form asp-action="Send" method="post" class="row g-3">
+    <div class="col-12">
+        <input name="message" class="form-control"
+               placeholder='{"orderId":"1234","name":"Test Product","price":100,"status":"New"}' required />
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-outline-primary w-100">Send to Queue</button>
+    </div>
+</form>
